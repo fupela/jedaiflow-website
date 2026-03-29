@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building an AI Content Generator with Make.com and OpenAI | Jedai Flow</title>
+    <meta name="description" content="A guide to building an AI content generator using Make.com to orchestrate workflows and OpenAI for content creation.">
+    <meta name="keywords" content="make.com, openai, ai content generation, automation, content marketing">
+    <meta name="author" content="Manus AI">
+    <link rel="stylesheet" href="/styles.css"> <!-- Assuming a global stylesheet -->
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">⚡ Jedai Flow</a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/guides-store">Guides Store</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/get-started" class="button">Get Started</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="blog-post-content">
+        # Building an AI Content Generator with Make.com and OpenAI
+
+**Author:** Manus AI
+**Date:** March 29, 2026
+
+## Introduction: Supercharge Your Content Creation with AI & Automation
+
+Content is king, but creating high-quality, engaging content consistently can be a time-consuming and resource-intensive challenge. What if you could leverage the power of Artificial Intelligence to generate ideas, draft outlines, or even produce full articles with minimal effort? With **Make.com** and **OpenAI** (the creators of ChatGPT and GPT-4), this is not only possible but surprisingly straightforward.
+
+In this guide, we'll walk you through building an AI content generator using Make.com to orchestrate the workflow and OpenAI's powerful language models to create the content. Get ready to revolutionize your content strategy and free up hours for creative refinement.
+
+**Ready to build your AI content machine? Start your free Make.com account today: https://www.make.com/en/register?pc=jedaiflow**
+
+## Why Combine Make.com and OpenAI for Content Generation?
+
+*   **Efficiency:** Automate repetitive writing tasks, from brainstorming to drafting, saving significant time.
+*   **Scalability:** Generate content at a scale previously unimaginable, perfect for blogs, social media, and email marketing.
+*   **Consistency:** Maintain a consistent brand voice and quality across all your AI-generated content.
+*   **Creativity Boost:** Use AI to overcome writer's block, generate fresh ideas, and explore new angles.
+
+## The Automation Workflow: Idea to Draft
+
+We'll create a Make.com scenario that:
+
+1.  **Trigger:** Takes a content topic or keyword from a Google Sheet.
+2.  **Action 1 (OpenAI):** Sends the topic to OpenAI to generate a blog post outline.
+3.  **Action 2 (OpenAI):** Sends the outline back to OpenAI to generate a full draft of the blog post.
+4.  **Action 3 (Google Sheets):** Saves the generated outline and draft back into your Google Sheet.
+
+### Prerequisites:
+
+*   A Make.com account ([Sign up here if you haven't already!](https://www.make.com/en/register?pc=jedaiflow))
+*   An OpenAI account with API access (you'll need an API key).
+*   A Google Sheet to manage your content topics and store generated content.
+
+## Step-by-Step: Building Your AI Content Generator in Make.com
+
+### 1. Prepare Your Google Sheet
+
+Create a new Google Sheet with the following header columns:
+
+*   `Topic`
+*   `Outline`
+*   `Draft`
+
+Populate the `Topic` column with a few content ideas (e.g., "Benefits of cloud computing," "How to choose a CRM").
+
+### 2. Create a New Scenario in Make.com
+
+1.  Log in to your Make.com dashboard.
+2.  Click the **"Create a new scenario"** button.
+
+### 3. Set Up Your Google Sheets Trigger
+
+This module will read new topics from your sheet.
+
+1.  Search for "Google Sheets" and select the **"Watch New Rows"** trigger.
+2.  Connect your Google account.
+3.  Select your `Spreadsheet` and `Sheet Name`.
+4.  Set `First row contains headers` to `Yes`.
+5.  Choose `Limit` (e.g., 1) for testing purposes.
+
+### 4. Generate Outline with OpenAI
+
+Now, let's use OpenAI to create an outline for your topic.
+
+1.  Click the **"+"** icon next to your Google Sheets module.
+2.  Search for "OpenAI" and select the **"Create a Completion"** action.
+3.  **Connect your OpenAI account:** Click "Add" and enter your OpenAI API Key.
+4.  **Configure the prompt:**
+    *   **Model:** Choose a suitable model, e.g., `gpt-3.5-turbo` or `gpt-4`.
+    *   **Prompt:** Craft a clear instruction for the AI. For example:
+        ```
+        Generate a detailed blog post outline for the topic: "{1.Topic}".
+        Include an introduction, 3-5 main sections with sub-points, and a conclusion.
+        ```
+        (The `{1.Topic}` maps to the `Topic` column from your Google Sheet).
+    *   **Max Tokens:** Set an appropriate limit (e.g., 500-1000 for an outline).
+
+### 5. Generate Draft with OpenAI
+
+Next, we'll use the generated outline to create the full blog post draft.
+
+1.  Click the **"+"** icon next to the first OpenAI module.
+2.  Search for "OpenAI" again and select the **"Create a Completion"** action.
+3.  Use your existing OpenAI connection.
+4.  **Configure the prompt:**
+    *   **Model:** Use the same or a more powerful model if desired.
+    *   **Prompt:** Instruct the AI to write a blog post based on the outline.
+        ```
+        Write a comprehensive blog post based on the following outline:
+        {2.choices[].text}
+        ```
+        (The `{2.choices[].text}` maps to the output of the previous OpenAI module, which is your generated outline).
+    *   **Max Tokens:** Set a higher limit (e.g., 2000-4000) for a full blog post.
+
+### 6. Update Google Sheet with Outline and Draft
+
+Finally, save the AI-generated content back to your sheet.
+
+1.  Click the **"+"** icon next to the second OpenAI module.
+2.  Search for "Google Sheets" and select the **"Update a Row"** action.
+3.  Use your existing Google connection.
+4.  Select your `Spreadsheet` and `Sheet Name`.
+5.  **Row Number:** Map this to the `Row Number` from your initial Google Sheets trigger module (e.g., `{1.row_number}`). This ensures you update the correct row.
+6.  **Map the data:**
+    *   `Outline` column: Map to `{2.choices[].text}` (output from the first OpenAI module).
+    *   `Draft` column: Map to `{3.choices[].text}` (output from the second OpenAI module).
+
+### 7. Test and Activate Your Scenario
+
+1.  Click the **"Run once"** button.
+2.  Add a new topic to your Google Sheet.
+3.  Watch as Make.com processes the request, sends it to OpenAI, and updates your sheet with the outline and draft.
+4.  If successful, toggle the scenario **"ON"**.
+
+## Conclusion: Your Content Creation Just Got an Upgrade
+
+You've just built a powerful AI content generator that can produce outlines and drafts automatically. This frees you to focus on editing, refining, and adding your unique voice and expertise, rather than staring at a blank page. The possibilities are endless—you can adapt this workflow for social media posts, email newsletters, video scripts, and more!
+
+**Ready to explore more advanced AI automations? Dive deeper into Make.com's capabilities and transform your business: https://www.make.com/en/register?pc=jedaiflow**
+
+## References
+[1] Make.com Affiliate Program. Available at: https://www.make.com/en/affiliate
+[2] OpenAI API Documentation. Available at: https://platform.openai.com/docs/
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="/" class="logo">⚡ Jedai Flow</a>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">𝕏</a>
+                <a href="#" aria-label="YouTube">▶</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="#" aria-label="Instagram">▫</a>
+            </div>
+            <ul class="footer-nav">
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/guides-store">Guides Store</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <ul class="footer-nav">
+                <li><a href="/services/automation-builds">Automation Builds</a></li>
+                <li><a href="/services/ai-integration">AI Integration</a></li>
+                <li><a href="/services/workflow-audits">Workflow Audits</a></li>
+                <li><a href="/services/coaching">1-on-1 Coaching</a></li>
+                <li><a href="/services/ai-content-strategy">AI Content Strategy</a></li>
+            </ul>
+            <ul class="footer-nav">
+                <li><a href="/guides/all">All Guides</a></li>
+                <li><a href="/guides/make-com">Make.com Guides</a></li>
+                <li><a href="/guides/n8n">n8n Guides</a></li>
+                <li><a href="/guides/ai-prompts">AI Prompts</a></li>
+                <li><a href="/guides/bundles">Bundles</a></li>
+            </ul>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Jedai Flow. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>

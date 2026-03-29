@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automate Lead Capture & Follow-Up with Make.com: A Step-by-Step Guide | Jedai Flow</title>
+    <meta name="description" content="Learn how to automate lead capture and personalized follow-up sequences using Make.com to streamline your sales process.">
+    <meta name="keywords" content="make.com, lead capture, automation, sales automation, CRM integration">
+    <meta name="author" content="Manus AI">
+    <link rel="stylesheet" href="/styles.css"> <!-- Assuming a global stylesheet -->
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">⚡ Jedai Flow</a>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/guides-store">Guides Store</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/get-started" class="button">Get Started</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="blog-post-content">
+        # Automate Lead Capture & Follow-Up with Make.com: A Step-by-Step Guide
+
+**Author:** Manus AI
+**Date:** March 29, 2026
+
+## Introduction: Never Miss a Lead Again
+
+In the world of business, speed is everything. The faster you can capture a lead and initiate follow-up, the higher your chances of conversion. Manually handling lead capture and initial communication is not only time-consuming but also prone to errors and delays. What if you could automate this entire process, ensuring every lead is instantly acknowledged and nurtured?
+
+With **Make.com**, you can! This guide will show you how to build a robust automation that captures leads from your forms and automatically triggers a personalized follow-up sequence. Get ready to streamline your sales process and boost your conversion rates.
+
+**Ready to supercharge your lead management? Start your free Make.com account today: https://www.make.com/en/register?pc=jedaiflow**
+
+## Why Automate Lead Capture?
+
+Automating your lead capture and follow-up offers significant advantages:
+
+*   **Instant Engagement:** Respond to leads immediately, striking while their interest is highest.
+*   **Time Savings:** Eliminate manual data entry and email sending, freeing up your team for high-value tasks.
+*   **Reduced Errors:** Automations are consistent and don't make typos or forget steps.
+*   **Scalability:** Handle a growing volume of leads without increasing headcount.
+*   **Personalization:** Deliver tailored messages based on lead source or form responses.
+
+## The Automation Workflow: Form to CRM to Email
+
+We'll build a Make.com scenario that performs the following actions:
+
+1.  **Trigger:** A new submission on your chosen lead form (e.g., Google Forms, Typeform, Webflow Forms).
+2.  **Action 1:** Add the lead's details to your Customer Relationship Management (CRM) system or a simple database (e.g., Google Sheets, Airtable).
+3.  **Action 2:** Send a personalized welcome or follow-up email to the new lead.
+
+### Prerequisites:
+
+*   A Make.com account ([Sign up here if you haven't already!](https://www.make.com/en/register?pc=jedaiflow))
+*   A lead capture form (e.g., Google Forms, Typeform, Webflow Forms, or even a custom form with webhooks).
+*   A Google Sheet or Airtable base to act as your CRM.
+*   An email sending service (e.g., Gmail, SendGrid, Mailchimp, or your CRM's email feature).
+
+## Step-by-Step: Building Your Make.com Lead Automation
+
+### 1. Create a New Scenario in Make.com
+
+1.  Log in to your Make.com dashboard.
+2.  Click the **"Create a new scenario"** button.
+
+### 2. Set Up Your Form Trigger
+
+This module will listen for new form submissions.
+
+*   **If using Google Forms:**
+    1.  Search for "Google Forms" and select the **"Watch Responses"** trigger.
+    2.  Connect your Google account and select the specific form you want to monitor.
+*   **If using Typeform:**
+    1.  Search for "Typeform" and select the **"Watch Responses"** trigger.
+    2.  Connect your Typeform account and choose your form.
+*   **If using Webflow Forms or a custom form:**
+    1.  Search for "Webhooks" and select the **"Custom webhook"** module.
+    2.  Click "Add" to create a new webhook. Make.com will provide a unique URL. Copy this URL.
+    3.  Configure your form to send data to this webhook URL upon submission.
+
+### 3. Add Lead to Your CRM/Database (Google Sheets Example)
+
+Next, we'll store the lead's information.
+
+1.  Click the **"+"** icon next to your trigger module.
+2.  Search for "Google Sheets" and select the **"Add a Row"** action.
+3.  Connect your Google account.
+4.  Select your spreadsheet and the specific sheet where you want to store lead data. Ensure your sheet has appropriate header columns (e.g., Name, Email, Phone, Message).
+5.  **Map the data:** Drag and drop the corresponding fields from your form trigger module to the correct Google Sheet columns.
+
+### 4. Send a Personalized Follow-Up Email (Gmail Example)
+
+Now, let's send that crucial first email.
+
+1.  Click the **"+"** icon next to your Google Sheets module.
+2.  Search for "Gmail" and select the **"Send an Email"** action.
+3.  Connect your Gmail account.
+4.  **Configure the email:**
+    *   **To:** Map the email address field from your form trigger module (e.g., `{1.Email}`).
+    *   **Subject:** Craft a compelling subject line (e.g., "Thanks for contacting Jedai Flow!").
+    *   **Content:** Write your personalized welcome message. You can use data from the form to make it personal (e.g., "Hi `{1.Name}`, thank you for reaching out...").
+    *   **From:** Your business email address.
+
+### 5. Test and Activate Your Scenario
+
+1.  Click **"Run once"** in Make.com.
+2.  Submit a test entry through your lead form.
+3.  Verify that a new row appears in your Google Sheet and you receive the follow-up email.
+4.  If everything works, toggle the scenario **"ON"**.
+
+## Beyond the Basics: Enhancing Your Lead Automation
+
+This is just the beginning! You can expand this automation to:
+
+*   **Segment Leads:** Use filters in Make.com to send different follow-up emails based on form responses.
+*   **Internal Notifications:** Send a Slack or email notification to your sales team when a high-priority lead comes in.
+*   **CRM Integration:** Integrate with more advanced CRMs like HubSpot, Salesforce, or ActiveCampaign.
+*   **Task Creation:** Automatically create a task in your project management tool (e.g., Asana, Trello) for new leads.
+
+**Ready to build even more powerful automations? Explore Make.com's extensive features and integrations. Start building smarter, not harder: https://www.make.com/en/register?pc=jedaiflow**
+
+## References
+[1] Make.com Affiliate Program. Available at: https://www.make.com/en/affiliate
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <a href="/" class="logo">⚡ Jedai Flow</a>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">𝕏</a>
+                <a href="#" aria-label="YouTube">▶</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="#" aria-label="Instagram">▫</a>
+            </div>
+            <ul class="footer-nav">
+                <li><a href="/">Home</a></li>
+                <li><a href="/services">Services</a></li>
+                <li><a href="/guides-store">Guides Store</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <ul class="footer-nav">
+                <li><a href="/services/automation-builds">Automation Builds</a></li>
+                <li><a href="/services/ai-integration">AI Integration</a></li>
+                <li><a href="/services/workflow-audits">Workflow Audits</a></li>
+                <li><a href="/services/coaching">1-on-1 Coaching</a></li>
+                <li><a href="/services/ai-content-strategy">AI Content Strategy</a></li>
+            </ul>
+            <ul class="footer-nav">
+                <li><a href="/guides/all">All Guides</a></li>
+                <li><a href="/guides/make-com">Make.com Guides</a></li>
+                <li><a href="/guides/n8n">n8n Guides</a></li>
+                <li><a href="/guides/ai-prompts">AI Prompts</a></li>
+                <li><a href="/guides/bundles">Bundles</a></li>
+            </ul>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Jedai Flow. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
