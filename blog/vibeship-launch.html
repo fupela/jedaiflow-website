@@ -1,0 +1,90 @@
+---
+layout: post
+title: "VibeShip: From Vibe Code to Production in 60 Seconds"
+date: 2026-04-15
+author: JedAI Flow
+category: tools
+tags: [vibeship, cli, vibe-coding, production, deployment, ai]
+description: "You vibe coded an app. It works locally. Now what? VibeShip scans your project, scores its production readiness (0-100), auto-fixes common issues, and deploys — all from one CLI."
+---
+
+# VibeShip: From Vibe Code to Production in 60 Seconds
+
+You vibe coded an app in Cursor. Or Windsurf. Or Claude. It works on your machine. It looks great.
+
+**Now what?**
+
+That's the gap every vibe-coded project hits. The code works, but it's not production-ready. Missing .gitignore. Hardcoded API keys. No error handling. No health check. Console.log statements everywhere. No CI/CD.
+
+You could spend hours Googling deployment checklists and manually fixing each issue.
+
+**Or you could run one command.**
+
+## Introducing VibeShip
+
+```bash
+npx @jedaiflow/vibeship scan
+```
+
+VibeShip scans your project, scores its production readiness from 0-100, flags every issue, shows which ones are auto-fixable, and — with one more command — fixes them all.
+
+```bash
+vibeship fix --all
+```
+
+**15 → 68 in seconds.** Not hours. Not a checklist. One command.
+
+## What It Checks
+
+VibeShip runs 20+ checks across 5 categories:
+
+**Security** — Hardcoded API keys, exposed .env files, CORS wildcards
+
+**Deployment** — Missing .env.example, incomplete .gitignore, no health endpoint, no CI/CD
+
+**Reliability** — Missing error boundaries, console.log in production, no error pages
+
+**Performance** — Missing image optimization, heavy dependencies, no code splitting
+
+**Architecture** — TypeScript strict mode, naming conventions, ESLint config
+
+Every check tells you exactly what's wrong and whether VibeShip can fix it automatically.
+
+## AI-Powered Deep Analysis
+
+Set your Anthropic API key and VibeShip goes deeper:
+
+```bash
+export ANTHROPIC_API_KEY=your_key
+vibeship scan
+```
+
+AI analysis reviews your actual code for authentication security, API design patterns, data validation, and architecture decisions that static analysis can't catch.
+
+## One Command to Deploy
+
+```bash
+vibeship deploy
+```
+
+Auto-detects your framework and deploys to:
+- **Vercel** — best for Next.js and React apps
+- **Cloudflare Pages** — best for static sites and edge apps
+
+No configuration headaches. No 47-step deployment guides.
+
+## Get Started Now
+
+```bash
+npx @jedaiflow/vibeship scan
+```
+
+No install needed. Point it at any project directory.
+
+**Star us on GitHub:** [github.com/fupela/vibeship](https://github.com/fupela/vibeship)
+
+**Install globally:** `npm i -g @jedaiflow/vibeship`
+
+---
+
+*Built by the team at [JedAI Flow](https://jedaiflow.com) — making AI automation accessible to everyone.*

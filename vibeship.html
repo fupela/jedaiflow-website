@@ -1,0 +1,146 @@
+---
+layout: post
+title: "VibeShip: Ship Your Vibe-Coded App to Production in 60 Seconds"
+date: 2026-04-15
+author: JedAI Flow
+category: tools
+tags: [vibeship, cli, vibe-coding, production, deployment, ai]
+description: "You vibe coded an app. It works locally. Now what? VibeShip scans, scores, fixes, and deploys — one CLI."
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibeShip — Ship Your Vibe-Coded App to Production</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.7; }
+.hero { max-width: 720px; margin: 0 auto; padding: 60px 24px 40px; text-align: center; }
+.hero h1 { font-size: 2.5em; color: #7c6ef0; margin-bottom: 16px; font-weight: 800; letter-spacing: -1px; }
+.hero .tagline { font-size: 1.3em; color: #a0a0c0; margin-bottom: 32px; }
+.hero .cmd { background: #1a1a2e; border: 1px solid #7c6ef0; border-radius: 12px; padding: 16px 24px; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 1.1em; color: #7c6ef0; display: inline-block; }
+.hero .cmd .dollar { color: #4ade80; }
+.content { max-width: 680px; margin: 0 auto; padding: 20px 24px 60px; }
+.content h2 { font-size: 1.5em; color: #7c6ef0; margin: 40px 0 16px; }
+.content p { margin-bottom: 16px; }
+.content ul { margin: 12px 0 16px 24px; }
+.content li { margin-bottom: 8px; }
+.content strong { color: #c0c0ff; }
+.code-block { background: #1a1a2e; border: 1px solid #2a2a4e; border-radius: 10px; padding: 20px; margin: 20px 0; font-family: 'SF Mono', monospace; font-size: 0.85em; line-height: 1.6; overflow-x: auto; white-space: pre; color: #a0a0c0; }
+.code-block .score { color: #4ade80; font-weight: bold; }
+.code-block .critical { color: #f87171; }
+.code-block .warning { color: #fbbf24; }
+.code-block .fix { color: #4ade80; }
+.cta { text-align: center; padding: 40px 24px; border-top: 1px solid #2a2a4e; }
+.cta a { display: inline-block; background: #7c6ef0; color: #fff; padding: 14px 32px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1.1em; margin: 8px; }
+.cta a.secondary { background: transparent; border: 2px solid #7c6ef0; color: #7c6ef0; }
+.features { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.feature-card { background: #1a1a2e; border: 1px solid #2a2a4e; border-radius: 10px; padding: 20px; }
+.feature-card h3 { color: #7c6ef0; margin-bottom: 8px; font-size: 1em; }
+.feature-card p { font-size: 0.9em; color: #a0a0c0; margin: 0; }
+@media (max-width: 640px) { .features { grid-template-columns: 1fr; } .hero h1 { font-size: 1.8em; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>VibeShip</h1>
+<p class="tagline">Ship your vibe-coded app to production in 60 seconds.</p>
+<div class="cmd"><span class="dollar">$</span> npx @jedaiflow/vibeship scan</div>
+</div>
+
+<div class="content">
+
+<p>You vibe coded an app. It works on your machine. But <strong>production readiness</strong>? That's a different story.</p>
+
+<p>Hardcoded secrets. Missing .gitignore. No error handling. Console.log everywhere. No health endpoint. No CI/CD.</p>
+
+<p><strong>VibeShip fixes all of that — automatically.</strong></p>
+
+<div class="code-block"><span class="dollar">$</span> vibeship scan
+
+  <span class="score">Production Readiness Score</span>
+
+  ██████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  <span class="critical">15/100</span>
+
+  <span class="critical">● CRITICAL (3)</span>
+    ✗ Hardcoded Stripe secret key
+    ✗ .env not in .gitignore
+    ✗ No error boundary
+
+  <span class="warning">⚠ WARNING (6)</span>     <span class="fix">[8 auto-fixable]</span>
+    ⚠ No .env.example         <span class="fix">fixable</span>
+    ⚠ No .gitignore            <span class="fix">fixable</span>
+    ⚠ No health check         <span class="fix">fixable</span>
+    ⚠ console.log in prod     <span class="fix">fixable</span>
+    ...
+
+<span class="dollar">$</span> vibeship fix --all
+
+  <span class="fix">✓ Created .gitignore</span>
+  <span class="fix">✓ Created .env.example</span>
+  <span class="fix">✓ Added /api/health endpoint</span>
+  <span class="fix">✓ Added ErrorBoundary + error.tsx</span>
+  <span class="fix">✓ Removed console.log from 3 files</span>
+
+<span class="dollar">$</span> vibeship scan
+
+  <span class="score">Production Readiness Score</span>
+
+  ███████████████████████████░░░░░░░░░░░░░  <span class="score">68/100</span></div>
+
+<p><strong>15 to 68 in seconds.</strong> Not hours of manual fixes. One command.</p>
+
+<div class="features">
+<div class="feature-card">
+<h3>🔒 Security</h3>
+<p>Detects hardcoded keys, exposed .env, CORS wildcards</p>
+</div>
+<div class="feature-card">
+<h3>🚀 Deployment</h3>
+<p>.env.example, .gitignore, health checks, CI/CD</p>
+</div>
+<div class="feature-card">
+<h3>🛡️ Reliability</h3>
+<p>Error boundaries, error pages, remove console.log</p>
+</div>
+<div class="feature-card">
+<h3>⚙️ Performance</h3>
+<p>Image optimization, code splitting, dependency audit</p>
+</div>
+</div>
+
+<h2>AI-Powered Deep Analysis</h2>
+<p>Set your Anthropic API key and VibeShip reviews your actual code for things static analysis can't catch — auth patterns, API design, data validation, architecture decisions.</p>
+
+<div class="code-block">export ANTHROPIC_API_KEY=your_key
+vibeship scan
+
+  <span class="score">AI Analysis:</span>
+  • Auth: No session invalidation on password change
+  • API: Missing rate limiting on public endpoints
+  • Data: No input validation on POST /api/contacts
+  • Arch: Consider extracting shared types to package</div>
+
+<h2>One Command Deploy</h2>
+<div class="code-block"><span class="dollar">$</span> vibeship deploy
+
+  Detected: Next.js v14.2.0
+  Deploying to Vercel...
+  ✓ Production URL: https://your-app.vercel.app</div>
+
+<p>Auto-detects your framework. No config files. No 47-step guides.</p>
+
+</div>
+
+<div class="cta">
+<p style="margin-bottom:16px;color:#a0a0c0;">Start shipping — not debugging.</p>
+<a href="https://github.com/fupela/vibeship">Star on GitHub</a>
+<a href="https://github.com/fupela/vibeship#quick-start" class="secondary">Quick Start</a>
+<p style="margin-top:24px;font-size:0.85em;color:#666;">npm i -g @jedaiflow/vibeship &nbsp;|&nbsp; npx @jedaiflow/vibeship scan</p>
+</div>
+
+</body>
+</html>
